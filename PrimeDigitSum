@@ -1,0 +1,50 @@
+/**
+ * Given a range[L,R],count the numbers in the range whose sum of digits is a prime number.
+ */
+public class PrimeDigitSum {
+    //check whether the number is prime or not
+    public boolean isPrime(int x)
+    {
+        if(x<2)
+        {
+            return false;
+        }
+        for(int i=2;i<=x/2;i++)
+        {
+            if(x%i==0)
+            {
+                return false;
+            }
+        }
+        return true;
+    }
+    //find sum of digits of a number
+    public int sumOfDigits(int n)
+    {
+        int sum=0;
+        while(n>0)
+        {
+            sum+=n%10;
+            n/=10;
+        }
+        return sum;
+    }
+    //count the numbers in the range whose sum of digits is a prime number.
+    public int countNumbersInRange(int start,int end)
+    {
+        int count=0;
+        for(int i=start;i<=end;i++)
+        {
+            if(isPrime(sumOfDigits(i)))
+            {
+                count++;
+            }
+        }
+        return count;
+    }
+    public static void main(String args[])
+    {
+        PrimeDigitSum pds=new PrimeDigitSum();
+        System.out.println(pds.countNumbersInRange(10,20));
+    }
+}
