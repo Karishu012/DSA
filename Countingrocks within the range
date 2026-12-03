@@ -1,0 +1,33 @@
+public class CountingRocks {
+    public int[] countRock(int[] rocks,int[][] ranges)
+    {
+        int[] result=new int[ranges.length];
+        for(int i=0;i<ranges.length;i++)
+        {
+            int count=0;
+            int low=ranges[i][0];
+            int high=ranges[i][1];
+            for(int j=0;j<rocks.length;j++)
+            {
+                if(rocks[j]>=low && rocks[j]<=high)
+                {
+                    count++;
+                }
+            }
+            result[i]=count;
+        }
+        return result;
+    }
+    public static void main(String args[])
+    {
+        int[] rocks={345,604,321,433,704,470,808,718,517,811};
+        int[][] ranges={{300,350},{400,700}};
+        CountingRocks cr=new CountingRocks();
+        int[] result=cr.countRock(rocks,ranges);
+        for(int i=0;i<result.length;i++)
+        {
+            System.out.print(result[i]+" ");
+        }
+
+    }
+}
