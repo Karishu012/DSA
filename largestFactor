@@ -1,0 +1,28 @@
+/**
+ * A positive integer d is a factor of n.if n is divisible by d.
+List all factors of n in descending order and print the kth one.
+if n has fewer than k factors,print 1
+ * kth LargestFactorof n
+ */
+public class LargestFactor {
+    public int getLargestFactor(int n,int k)
+    {
+        int count=0;
+        for(int i=n;i>=1;i--)
+        {
+            if(n%i==0)
+            {
+                count++;
+                if(count==k)
+                {
+                    return i;
+                }
+            }
+        }
+        return 1;
+    }public static void main(String args[])
+    {
+        LargestFactor lf=new LargestFactor();
+        System.out.println(lf.getLargestFactor(12,3));
+    }
+}
