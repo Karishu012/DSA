@@ -1,0 +1,48 @@
+/**
+ * 
+ * ConsecutivePrimeSum
+ * problem sum prime numbers can be written as the the sum of consectuive prime numbers starting from 2.
+ * for example 5=2+3 and 17=2+3+5+7
+ */
+public class ConsecutivePrimeSum {
+    //Task1 -check whether the number is prime or not
+    public boolean isPrime(int x)
+    {
+        if(x<2)
+        {
+            return false;
+        }
+        for(int i=2;i<=x/2;i++)
+        {
+            if(x%i==0)
+            {
+                return false;
+            }
+        }
+        return true;
+    }
+    //task2 - find and do sum of all the prime numbers between r3 and n
+    //check whether the sum==current number or not.if yes count it
+    public int primeRange(int end)
+    {
+        int sum=0;
+        int count=0;
+        for(int i=2;i<=end;i++)
+        {
+            if(isPrime(i))
+            {
+                if(sum>=3 &&sum<=end && isPrime(sum))
+                {
+                    count++;
+                }
+                sum+=i;
+            }
+        }
+        return count;
+    }
+    public static void main(String args[])
+    {
+        ConsecutivePrimeSum cp=new ConsecutivePrimeSum();
+        System.out.println(cp.primeRange(20));
+    }
+}
