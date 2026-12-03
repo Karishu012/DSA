@@ -1,0 +1,58 @@
+import java.util.*;
+
+class ChacolateDistribution
+{
+    //find luckynumber from date of birth
+    public int getLuckyNumber(int dob)
+    {
+        int sum=0;
+       while(dob>0)
+       {
+              int rem=dob%10;
+              sum+=rem;
+              dob/=10;
+              if(dob==0 && sum>9)
+              {
+                    dob=sum;
+                    sum=0;
+              }
+       }
+       return sum;
+    }
+    //sum of lucky numbers
+    public int getNumberOfChocolates(List<Integer> dateofBirths)
+    {
+        int count=0;
+        int size=dateofBirths.size();
+        for(int i=0;i<size;i++)
+        {
+            count+=getLuckyNumber(dateofBirths.get(i));
+        }
+        return count;
+    }
+    //conver date of birth from stirng to integer
+    private List<Integer> convertDOB(List<String> dateofBirthsInString){
+        List<Integer> dateOfBirthsInInteger=new ArrayList<>();
+        //covert each string into integer
+        for(int i=0;i<dateofBirthsInString.size();i++)
+        {
+            dateOfBirthsInInteger.add(Integer.parseInt(
+                dateofBirthsInString.get(i).trim().
+                replace("-","").
+                replace("/","")));
+        }
+        return dateOfBirthsInInteger;
+    }
+    public int getNumberOfChocolatesString(List<String> dateofBirthsInStrings)
+    {
+        List<Integer> dateOfBirths=convertDOB(dateofBirthsInStrings);
+        return getNumberOfChocolates(dateOfBirths);
+    }
+    //convert dobs into list of integers
+    public static void main(String args[])
+    {
+        ChacolateDistribution cd=new ChacolateDistribution();
+        List<String> dobs=List.of("11-12-99","25/08/90");
+        System.out.println("Total choaclates: "+cd.getNumberOfChocolatesString(dobs));
+    }
+}
